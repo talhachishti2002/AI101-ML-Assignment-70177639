@@ -1,0 +1,28 @@
+\documentclass[10pt,a4paper,twocolumn]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\begin{document}
+\title{Task C3: Image Captioning with a CNN Encoder and an LSTM Decoder}
+\author{Sayyed Muhammad Talha Chishti \quad Roll No. 70177639 \quad Section B\\
+Repository: https://github.com/talhachishti2002/AI101-ML-Assignment-70177639}
+\maketitle
+\section{Introduction}
+We compare frozen ResNet-50 and EfficientNet-B0 encoders with a merge LSTM decoder on Flickr8k; ResNet-50 (Beam k=5) reached 20.06 BLEU-4.
+\section{Problem Statement}
+Given RGB image $I$, generate caption $\hat{\mathbf{y}}$ evaluated by corpus BLEU-1..4 against five human references.
+\section{Dataset Used}
+Kaggle Flickr8k [1]: 8,091 images (6,000 train / 1,000 val / 1,091 test), 2,566-word vocabulary (min freq 5).
+\section{Dataset Statistics}
+See Table 1 and Figure 1 in \texttt{C3\_notebook.ipynb}.
+\section{Methodology}
+Frozen ResNet-50 (2048d) and EfficientNet-B0 (1280d) cached features merged with 1-layer LSTM (E=128, H=192), 6 epochs on CPU.
+\section{Results and Analysis}
+ResNet-50 Beam k=5 achieved 61.02/43.22/29.68/20.06 BLEU-1..4; beam search reduces distinct words (284 to 268).
+\section{Conclusion}
+Merge LSTMs produce fluent captions; spatial attention is needed to reduce generic phrasing and repetition.
+\section*{AI Use Disclosure}
+I used Antigravity (Google Gemini) for notebook scaffolding and report formatting; all experiments were executed and verified by me.
+\begin{thebibliography}{2}
+\bibitem{flickr} M. Hodosh et al., ``Framing image description as a ranking task,'' \emph{JAIR}, 2013.
+\bibitem{resnet} K. He et al., ``Deep residual learning,'' \emph{CVPR}, 2016.
+\end{thebibliography}
+\end{document}
