@@ -1,0 +1,28 @@
+\documentclass[10pt,a4paper,twocolumn]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\begin{document}
+\title{Task A2: Predicting Concrete Compressive Strength}
+\author{Sayyed Muhammad Talha Chishti \quad Roll No. 70177639 \quad Section B\\
+Repository: https://github.com/talhachishti2002/AI101-ML-Assignment-70177639}
+\maketitle
+\section{Introduction}
+We predict concrete compressive strength from mix proportions and curing age; Gradient Boosting achieved RMSE 4.19 MPa ($R^2=0.9411$).
+\section{Problem Statement}
+Given $\mathbf{x}\in\mathbb{R}^8$, learn $f:\mathbf{x}\mapsto y>0$ evaluated by RMSE, MAE, and $R^2$.
+\section{Dataset Used}
+UCI Concrete Compressive Strength (ID 165) [1]: 1,030 raw rows, 25 duplicates removed, 1,005 clean rows.
+\section{Dataset Statistics}
+See Table 1 and Figure 1 in \texttt{A2\_notebook.ipynb}.
+\section{Methodology}
+80/20 split (804/201, seed=42), 5-fold CV comparing raw 8 features vs. engineered 10 features (Water/Cement, log Age).
+\section{Results and Analysis}
+Domain features reduced Linear RMSE from 11.19 to 7.45 MPa and MLP RMSE from 6.20 to 4.86 MPa; Gradient Boosting led at 4.19 MPa.
+\section{Conclusion}
+Non-linear boosting and domain hydration features yield accurate strength prediction.
+\section*{AI Use Disclosure}
+I used Antigravity (Google Gemini) for notebook scaffolding and report formatting; all experiments were executed and verified by me.
+\begin{thebibliography}{2}
+\bibitem{uci} I.-C. Yeh, ``Concrete Compressive Strength,'' UCI ML Repository, 1998.
+\bibitem{skl} F. Pedregosa et al., ``Scikit-learn,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
