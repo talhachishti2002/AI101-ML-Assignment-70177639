@@ -1,0 +1,28 @@
+\documentclass[10pt,a4paper,twocolumn]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\begin{document}
+\title{Task A3: Dry Bean Variety Recognition from Shape Features}
+\author{Sayyed Muhammad Talha Chishti \quad Roll No. 70177639 \quad Section B\\
+Repository: https://github.com/talhachishti2002/AI101-ML-Assignment-70177639}
+\maketitle
+\section{Introduction}
+We classify seven dry-bean varieties from 16 morphological features; MLP achieved 0.9363 Macro-F1 and 8 PCA components retained 99.98\%.
+\section{Problem Statement}
+Given $\mathbf{x}\in\mathbb{R}^{16}$, predict $y\in\{1,\dots,7\}$ evaluated primarily by Macro-F1.
+\section{Dataset Used}
+UCI Dry Bean Dataset (ID 602) [1]: 13,611 raw rows, 68 duplicates removed, 13,543 clean rows.
+\section{Dataset Statistics}
+See Table 1 and Figure 1 in \texttt{A3\_notebook.ipynb}.
+\section{Methodology}
+Stratified 70/15/15 split (9,480/2,031/2,032, seed=42), validation tuning, class-weighting study, and PCA $k\in\{2,4,8,16\}$.
+\section{Results and Analysis}
+MLP reached 0.9363 Macro-F1 (92.37\% accuracy); main overlap is between Dermason and Sira; 8 PCA components retain 99.98\% Macro-F1.
+\section{Conclusion}
+Shape features strongly separate varieties except Sira/Dermason, and 8 PCA dimensions capture nearly all discriminative variance.
+\section*{AI Use Disclosure}
+I used Antigravity (Google Gemini) for notebook scaffolding and report formatting; all experiments were executed and verified by me.
+\begin{thebibliography}{2}
+\bibitem{uci} M. Koklu and I. A. Ozkan, ``Multiclass classification of dry beans,'' \emph{Comput. Electron. Agric.}, vol. 174, 2020.
+\bibitem{skl} F. Pedregosa et al., ``Scikit-learn,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
