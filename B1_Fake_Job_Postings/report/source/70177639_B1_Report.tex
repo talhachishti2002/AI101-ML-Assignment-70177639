@@ -1,0 +1,28 @@
+\documentclass[10pt,a4paper,twocolumn]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\begin{document}
+\title{Task B1: Detecting Fraudulent Job Postings (EMSCAD)}
+\author{Sayyed Muhammad Talha Chishti \quad Roll No. 70177639 \quad Section B\\
+Repository: https://github.com/talhachishti2002/AI101-ML-Assignment-70177639}
+\maketitle
+\section{Introduction}
+We detect fraudulent job postings across 17,599 deduplicated EMSCAD ads; balanced Linear SVM achieved 0.8917 F1 and 0.9321 PR-AUC.
+\section{Problem Statement}
+Given mixed structured and text features, predict binary fraud ($y=1$, 4.86\% prevalence) evaluated by Fraud F1 and PR-AUC.
+\section{Dataset Used}
+Kaggle EMSCAD [1]: 17,880 raw rows, 281 duplicates removed, 17,599 clean rows.
+\section{Dataset Statistics}
+See Table 1 and Figure 1 in \texttt{B1\_notebook.ipynb}.
+\section{Methodology}
+Stratified 70/15/15 split; ColumnTransformer with StandardScaler, OneHotEncoder, and 20k uni/bigram TF-IDF.
+\section{Results and Analysis}
+Combined features (F1 0.8917, PR-AUC 0.9321) beat text-only (0.8193) and structured-only (0.4244).
+\section{Conclusion}
+Combining missingness/logo metadata with TF-IDF sharply improves precision under extreme imbalance.
+\section*{AI Use Disclosure}
+I used Antigravity (Google Gemini) for notebook scaffolding and report formatting; all experiments were executed and verified by me.
+\begin{thebibliography}{2}
+\bibitem{emscad} S. Vidros et al., ``Automatic detection of online recruitment frauds,'' \emph{Future Internet}, 2017.
+\bibitem{skl} F. Pedregosa et al., ``Scikit-learn,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
