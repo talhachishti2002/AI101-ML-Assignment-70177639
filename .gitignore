@@ -1,0 +1,35 @@
+# Datasets and raw data (never commit datasets > 50 MB or raw data files)
+data/*
+!data/README.md
+**/data/*
+!**/data/README.md
+*.csv
+*.tsv
+*.zip
+*.tar.gz
+*.parquet
+*.json
+!**/report/source/*.json
+
+# Model checkpoints & large serialized artifacts (> 50 MB)
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.bin
+*.safetensors
+*.onnx
+checkpoints/
+saved_models/
+
+# Python environments & Jupyter
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
