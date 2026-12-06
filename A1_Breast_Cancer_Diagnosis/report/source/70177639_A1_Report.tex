@@ -1,0 +1,28 @@
+\documentclass[10pt,a4paper,twocolumn]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\begin{document}
+\title{Task A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}
+\author{Sayyed Muhammad Talha Chishti \quad Roll No. 70177639 \quad Section B\\
+Repository: https://github.com/talhachishti2002/AI101-ML-Assignment-70177639}
+\maketitle
+\section{Introduction}
+Early breast mass diagnosis from FNA measurements reduces unnecessary biopsies while preventing missed malignancies. Tuned RBF-SVM achieved 0.9756 F1 and 0.9960 ROC-AUC on the test set.
+\section{Problem Statement}
+Given $\mathbf{x}\in\mathbb{R}^{30}$, learn $f:\mathbf{x}\mapsto y\in\{0,1\}$ (1=malignant), optimising malignant Recall ($\ge 0.95$), F1, and ROC-AUC.
+\section{Dataset Used}
+UCI Breast Cancer Wisconsin (Diagnostic) [1], 569 samples, 30 numeric features, 0 missing, 0 duplicates (212 malignant, 357 benign).
+\section{Dataset Statistics}
+See Table 1 and Figure 1 in \texttt{A1\_notebook.ipynb}.
+\section{Methodology}
+Stratified 80/20 split (455/114, seed=42), 5-fold stratified CV inside StandardScaler pipelines for LR, SVM-RBF, RF, and MLP.
+\section{Results and Analysis}
+SVM (RBF) reached 98.25\% accuracy, 1.0000 precision, 0.9524 recall, 0.9756 F1, and 0.9960 ROC-AUC; dropping 10 collinear features ($|r|>0.90$) preserved 0.9756 F1.
+\section{Conclusion}
+RBF-SVM provides calibrated, high-sensitivity diagnostic separation even after removing redundant features.
+\section*{AI Use Disclosure}
+I used Antigravity (Google Gemini) for notebook scaffolding and report formatting; all experiments were executed and verified by me.
+\begin{thebibliography}{2}
+\bibitem{uci} W. Wolberg et al., ``Breast Cancer Wisconsin (Diagnostic),'' UCI ML Repository, 1995.
+\bibitem{skl} F. Pedregosa et al., ``Scikit-learn,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
