@@ -1,0 +1,14 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath}
+\begin{document}
+\title{Task C2: Abstractive Summarisation of BBC News Articles (XSum)}
+\author{\IEEEauthorblockN{Sayyed Muhammad Talha Chishti (Roll No. 70177639, Section B) -- AI-101, University of Lahore}}
+\maketitle
+\begin{abstract}
+We evaluate Lead-1 extractive summarisation, a from-scratch BiGRU+Luong attention sequence-to-sequence model (20k train articles), and frozen-encoder fine-tuned T5-small (2k train subset) on 1,000 held-out XSum test articles. T5-small reaches 24.56 ROUGE-1 / 5.26 ROUGE-2 / 18.45 ROUGE-L versus 16.76 / 1.62 / 12.36 for Lead-1 and 11.93 / 1.39 / 10.61 for the from-scratch GRU.
+\end{abstract}
+\section{Results}
+XSum references average 21.1 words (18.36x compression, 83.24\% novel bigrams). Lexical checks flagged 4/20 T5 summaries with unseen entities, alongside qualitative role-inversion hallucinations.
+\section{AI Use Disclosure}
+Antigravity (Google Gemini) assisted with scripting, plotting, and typesetting; all outputs were verified from executed C2\_notebook.ipynb (SEED=42).
+\end{document}
