@@ -1,0 +1,35 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{graphicx,booktabs,amsmath}
+\setmainlanguage{english}
+\setotherlanguage{urdu}
+\begin{document}
+\title{Task C1: English-to-Urdu Neural Machine Translation}
+\author{\IEEEauthorblockN{Sayyed Muhammad Talha Chishti (Roll No. 70177639, Section B) -- AI-101, University of Lahore}}
+\maketitle
+\begin{abstract}
+We filter OPUS-100 English--Urdu parallel data, train a BiGRU encoder--decoder with Luong attention and 4k SentencePiece BPE on 30,000 pairs, compare greedy vs. beam decoding, and evaluate against pretrained MarianMT on 2,000 held-out pairs. MarianMT achieves 24.00 sacreBLEU (41.18 chrF) vs. 1.78 BLEU (11.90 chrF) for the from-scratch BiGRU.
+\end{abstract}
+\section{Results}
+Model 1 Greedy: 1.41 BLEU / 10.86 chrF; Model 1 Beam ($k=4$): 1.78 BLEU / 11.90 chrF; MarianMT: 24.00 BLEU / 41.18 chrF.
+\begin{table}[h]
+\centering\caption{Sample translation indices.}
+\begin{tabular}{cllll}
+\# & Source & Ref & M1 & M2 \\
+\hline
+1 & My 50 hours of community service meant cleaning a city  & (Urdu ref) & (Model 1) & (MarianMT) \\
+2 & With what (munificence) my Lord hath pardoned me and ma & (Urdu ref) & (Model 1) & (MarianMT) \\
+3 & paper size & (Urdu ref) & (Model 1) & (MarianMT) \\
+4 & Is it not that whenever they made a covenant, a part of & (Urdu ref) & (Model 1) & (MarianMT) \\
+5 & Right & (Urdu ref) & (Model 1) & (MarianMT) \\
+6 & Were suspect in certain countries. & (Urdu ref) & (Model 1) & (MarianMT) \\
+7 & But they denied him, and the dreadful earthquake took t & (Urdu ref) & (Model 1) & (MarianMT) \\
+8 & Arif Rafi, author of ‘Pakistan’s Resurgent Sectarian Wa & (Urdu ref) & (Model 1) & (MarianMT) \\
+9 & And it is He Who has created man from water, and has ap & (Urdu ref) & (Model 1) & (MarianMT) \\
+10 & What can we expect from a Christian emperor? & (Urdu ref) & (Model 1) & (MarianMT) \\
+\end{tabular}
+\end{table}
+\section{AI Use Disclosure}
+Antigravity (Google Gemini) assisted with scripting, plotting, and formatting; all results were verified by executing C1\_notebook.ipynb (SEED=42).
+\end{document}
