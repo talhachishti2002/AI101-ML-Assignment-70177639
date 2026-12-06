@@ -1,0 +1,28 @@
+\documentclass[10pt,a4paper,twocolumn]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\begin{document}
+\title{Task B3: Predicting Star Ratings of E-Commerce Clothing Reviews}
+\author{Sayyed Muhammad Talha Chishti \quad Roll No. 70177639 \quad Section B\\
+Repository: https://github.com/talhachishti2002/AI101-ML-Assignment-70177639}
+\maketitle
+\section{Introduction}
+Strictly excluding Recommended IND, we predict 1--5 star ratings across 22,641 clothing reviews; balanced LogReg achieved 0.4900 Macro-F1 (0.6481 in 3-class).
+\section{Problem Statement}
+Given merged review text and metadata (excluding Recommended IND), predict 5-class rating evaluated by Macro-F1 and ordinal MAE.
+\section{Dataset Used}
+Kaggle Women's E-Commerce Clothing Reviews [1]: 23,486 raw rows, 845 empty texts dropped, 22,641 clean rows.
+\section{Dataset Statistics}
+See Table 1 and Figure 1 in \texttt{B3\_notebook.ipynb}.
+\section{Methodology}
+Stratified 70/15/15 split; 20k uni/bigram TF-IDF + numeric/OHE features; 5-class and 3-class comparison.
+\section{Results and Analysis}
+Balanced LogReg (Macro-F1 0.4900) beats unweighted (0.4489); text carries virtually all signal; 3-class reaches 82.10\% accuracy.
+\section{Conclusion}
+3-class sentiment re-framing provides cleaner business triage than noisy 4-vs-5 star boundaries.
+\section*{AI Use Disclosure}
+I used Antigravity (Google Gemini) for notebook scaffolding and report formatting; all experiments were executed and verified by me.
+\begin{thebibliography}{2}
+\bibitem{cloth} N. Brooks, ``Women's E-Commerce Clothing Reviews,'' Kaggle, 2018.
+\bibitem{skl} F. Pedregosa et al., ``Scikit-learn,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
